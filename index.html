@@ -200,7 +200,12 @@
     font-weight:900;
   }
 
-  .goal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  /* 방송 목표: PC에서 카드 4개 한 줄 */
+  .goal-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+  }
 
   .goal{
     padding:18px 10px;
@@ -208,6 +213,7 @@
     background:#f7eddf;
     border-radius:16px;
     border:1px solid #eddfcd;
+    min-width:0;
   }
 
   .goal .number{font-size:25px;font-weight:900;color:var(--accent);letter-spacing:-.05em}
@@ -223,39 +229,40 @@
     .hero:after{right:6%;top:2%}
     .photo{min-height:220px}
     .info-grid,.schedule{grid-template-columns:1fr}
-    .goal-grid{grid-template-columns:1fr}
+
+    /* 모바일에서는 목표 카드 2개씩 */
+    .goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
     .gallery{grid-template-columns:1fr}
     .gallery .photo{min-height:190px}
     .sub{display:none}
   }
 
-  
-.fan-character {
-  text-align: center;
-}
+  .fan-character {
+    text-align: center;
+  }
 
-.fan-character h3 {
-  margin: 0 0 20px;
-  color: var(--ink);
-  font-size: 22px;
-  font-weight: 700;
-}
+  .fan-character h3 {
+    margin: 0 0 20px;
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 700;
+  }
 
-.fan-character-image {
-  width: 100%;
-  aspect-ratio: 2.4 / 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px dashed var(--line);
-  border-radius: 18px;
-  background: var(--cream);
-  color: var(--muted);
-  font-size: 14px;
-  overflow: hidden;
-}
+  .fan-character-image {
+    width: 100%;
+    aspect-ratio: 2.4 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--line);
+    border-radius: 18px;
+    background: var(--cream);
+    color: var(--muted);
+    font-size: 14px;
+    overflow: hidden;
+  }
 
-  
 </style>
 </head>
 <body>
@@ -291,64 +298,55 @@
     </div>
   </section>
 
-<!-- 팬캐릭터 소개 -->
-<section class="section">
-  <div class="section-head">
-    <span class="symbol">✦</span>
-    <h2>팬캐릭터</h2>
-  </div>
-
-  <div class="fan-character">
-    <h3>팬캐릭터 이름</h3>
-    <div class="fan-character-image">
-      삼면도 이미지가 들어갈 자리
+  <!-- 팬캐릭터 소개 -->
+  <section class="section">
+    <div class="section-head">
+      <span class="symbol">✦</span>
+      <h2>팬캐릭터</h2>
     </div>
-  </div>
-</section>
+    <div class="fan-character">
+      <h3>팬캐릭터 이름</h3>
+      <div class="fan-character-image">
+        삼면도 이미지가 들어갈 자리
+      </div>
+    </div>
+  </section>
 
-  
-  
+  <section class="section">
+    <div class="section-head"><span class="symbol">✦</span><h2>방송 시간</h2><span class="sub">STREAMING TIME</span></div>
+    <div class="schedule">
+      <div class="schedule-card"><b>평일</b><p>아침 10시 ~ 11시 뱅온!</p></div>
+      <div class="schedule-card"><b>주말</b><p>휴방</p></div>
+    </div>
+    <p class="note">집에 누가 있으면 휴방입니데이.. ( •̥ ˍ •̥ )</p>
+  </section>
 
-<section class="section">
-  <div class="section-head"><span class="symbol">✦</span><h2>방송 시간</h2><span class="sub">STREAMING TIME</span></div>
-  <div class="schedule">
-    <div class="schedule-card"><b>평일</b><p>아침 10시 ~ 11시 뱅온!</p></div>
-    <div class="schedule-card"><b>주말</b><p>휴방</p></div>
-  </div>
-  <p class="note">집에 누가 있으면 휴방입니데이.. ( •̥ ˍ •̥ )</p>
-</section>
+  <!-- 좋아하는 것 -->
+  <section class="section">
+    <div class="section-head">
+      <span class="symbol">✦</span>
+      <h2>좋아하는 것</h2>
+    </div>
+    <div class="likes">
+      <span class="pill"> 두쫀쿠</span>
+      <span class="pill"> 마라탕</span>
+      <span class="pill"> 치이카와</span>
+      <span class="pill"> 금발 미소녀</span>
+    </div>
+  </section>
 
-
-  
-
-<!-- 좋아하는 것 -->
-<section class="section">
-  <div class="section-head">
-    <span class="symbol">✦</span>
-    <h2>좋아하는 것</h2>
-  </div>
-  <div class="likes">
-    <span class="pill"> 두쫀쿠</span>
-    <span class="pill"> 마라탕</span>
-    <span class="pill"> 치이카와</span>
-    <span class="pill"> 금발 미소녀</span>
-  </div>
-</section>
-
-<!-- 싫어하는 것 -->
-<section class="section">
-  <div class="section-head">
-    <span class="symbol">✦</span>
-    <h2>싫어하는 것</h2>
-  </div>
-  <div class="likes">
-    <span class="pill no"> 벌레</span>
-    <span class="pill no"> 갑툭튀</span>
-    <span class="pill no"> 해산물</span>
-  </div>
-</section>
-
-
+  <!-- 싫어하는 것 -->
+  <section class="section">
+    <div class="section-head">
+      <span class="symbol">✦</span>
+      <h2>싫어하는 것</h2>
+    </div>
+    <div class="likes">
+      <span class="pill no"> 벌레</span>
+      <span class="pill no"> 갑툭튀</span>
+      <span class="pill no"> 해산물</span>
+    </div>
+  </section>
 
   <section class="section">
     <div class="section-head"><span class="symbol">✦</span><h2>겜력</h2><span class="sub">GAME RECORD</span></div>
@@ -393,29 +391,27 @@
     <p class="note">규칙을 어길 시 채팅 금지 또는 임시 차단될 수 있습니다.</p>
   </section>
 
-  
-<section class="section">
-  <div class="section-head"><span class="symbol">✦</span><h2>2027년 방송 목표</h2><span class="sub">2027 GOALS</span></div>
-  <div class="goal-grid">
-    <div class="goal">
-      <div class="number">1,000명</div>
-      <div class="caption">애청자 달성</div>
+  <section class="section">
+    <div class="section-head"><span class="symbol">✦</span><h2>2027년 방송 목표</h2><span class="sub">2027 GOALS</span></div>
+    <div class="goal-grid">
+      <div class="goal">
+        <div class="number">1,000명</div>
+        <div class="caption">애청자 달성</div>
+      </div>
+      <div class="goal">
+        <div class="number">30+</div>
+        <div class="caption">평균 시청자</div>
+      </div>
+      <div class="goal">
+        <div class="number">베스트 스트리머</div>
+        <div class="caption">달성</div>
+      </div>
+      <div class="goal">
+        <div class="number">루키존</div>
+        <div class="caption">달성</div>
+      </div>
     </div>
-    <div class="goal">
-      <div class="number">30+</div>
-      <div class="caption">평균 시청자</div>
-    </div>
-    <div class="goal">
-      <div class="number">베스트 스트리머</div>
-      <div class="caption">달성</div>
-    </div>
-    <div class="goal">
-      <div class="number">루키존</div>
-      <div class="caption">달성</div>
-    </div>
-  </div>
-</section>
-
+  </section>
 
   <section class="section">
     <div class="section-head"><span class="symbol">✦</span><h2>PHOTO</h2><span class="sub">KOYO'S GALLERY</span></div>
