@@ -137,6 +137,38 @@
   display: block;
 }
   
+/* 모든 섹션 제목 스타일 통일 */
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 20px;
+}
+
+/* 기존 이모티콘 숨기기 */
+.section-head .symbol {
+  display: none;
+}
+
+/* 섹션 제목 통일 */
+.section-head h2 {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* 제목 앞에 ✦ 적용 */
+.section-head h2::before {
+  content: "✦";
+  color: var(--accent);
+  font-size: 17px;
+  margin-right: 10px;
+  font-weight: 400;
+}
+
 </style>
 </head>
 <body>
