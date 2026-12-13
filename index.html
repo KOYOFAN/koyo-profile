@@ -32,11 +32,25 @@
   .tagline{color:var(--muted);margin:0 0 25px;font-size:15px}
   .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
   .photo{
-    min-height:270px;border:2px dashed #d9c5ad;border-radius:22px;
-    background:linear-gradient(145deg,#f8f0e5,#eee2d1);
-    display:flex;align-items:center;justify-content:center;text-align:center;
-    color:#9b8068;padding:24px;
-  }
+  min-height:270px;
+  border:2px dashed #d9c5ad;
+  border-radius:22px;
+  background:linear-gradient(145deg,#f8f0e5,#eee2d1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#9b8068;
+  padding:24px;
+}
+
+/* 대표 이미지 영역만 틀 제거 */
+.hero-grid > .photo{
+  border:none;
+  background:none;
+  padding:0;
+  overflow:hidden;
+}
   .photo strong{display:block;font-size:17px;color:#80644f;margin-bottom:5px}
   .photo small{font-size:12px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
