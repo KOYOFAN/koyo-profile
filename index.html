@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -9,10 +10,13 @@
     --ink:#49382f; --muted:#8b7568; --paper:#fffaf2; --cream:#f6eddf;
     --line:#eadbc8; --accent:#b86d43; --accent2:#d99b65; --leaf:#8b9562;
   }
+
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+
   body{
-    margin:0; color:var(--ink);
+    margin:0;
+    color:var(--ink);
     font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
     background:
       radial-gradient(circle at 8% 5%,rgba(217,155,101,.15),transparent 23rem),
@@ -20,83 +24,199 @@
       #f4eee5;
     line-height:1.75;
   }
+
   .page{width:min(100% - 32px,980px);margin:42px auto 64px}
+
   .hero{
-    position:relative; overflow:hidden; border:1px solid var(--line); border-radius:28px;
-    background:var(--paper); padding:clamp(25px,5vw,52px);
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--line);
+    border-radius:28px;
+    background:var(--paper);
+    padding:clamp(25px,5vw,52px);
     box-shadow:0 18px 55px rgba(91,64,42,.08);
   }
-  .hero:after{content:"🍂";position:absolute;right:5%;top:4%;font-size:clamp(55px,10vw,100px);opacity:.16;transform:rotate(18deg)}
-  .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--accent);font-weight:800}
-  h1{font-size:clamp(48px,9vw,76px);line-height:1.1;margin:8px 0 10px;letter-spacing:-.06em}
-  .tagline{color:var(--muted);margin:0 0 25px;font-size:15px}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-  .photo{
-  min-height:270px;
-  border:2px dashed #d9c5ad;
-  border-radius:22px;
-  background:linear-gradient(145deg,#f8f0e5,#eee2d1);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:#9b8068;
-  padding:24px;
-}
 
-/* 대표 이미지 영역만 틀 제거 */
-.hero-grid > .photo{
-  border:none;
-  background:none;
-  padding:0;
-  overflow:hidden;
-}
+  .hero:after{
+    content:"🍂";
+    position:absolute;
+    right:5%;
+    top:4%;
+    font-size:clamp(55px,10vw,100px);
+    opacity:.16;
+    transform:rotate(18deg);
+  }
+
+  .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--accent);font-weight:800}
+
+  h1{
+    font-size:clamp(48px,9vw,76px);
+    line-height:1.1;
+    margin:8px 0 10px;
+    letter-spacing:-.06em;
+  }
+
+  .tagline{color:var(--muted);margin:0 0 25px;font-size:15px}
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:30px;
+    align-items:center;
+  }
+
+  .photo{
+    min-height:270px;
+    border:2px dashed #d9c5ad;
+    border-radius:22px;
+    background:linear-gradient(145deg,#f8f0e5,#eee2d1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#9b8068;
+    padding:24px;
+  }
+
+  .hero-grid > .photo{
+    min-height:0;
+    border:none;
+    background:transparent;
+    padding:0;
+    overflow:visible;
+  }
+
   .photo strong{display:block;font-size:17px;color:#80644f;margin-bottom:5px}
   .photo small{font-size:12px}
+
+  .photo img{
+    width:100%;
+    height:auto;
+    max-height:none;
+    object-fit:contain;
+    border-radius:18px;
+    display:block;
+  }
+
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
   .chip{padding:5px 12px;border-radius:999px;background:#f2e6d7;color:#76533e;font-size:12px;font-weight:700}
+
   .section{
-    margin-top:22px;padding:30px clamp(20px,4vw,38px);
-    background:rgba(255,250,242,.94);border:1px solid var(--line);border-radius:24px;
+    margin-top:22px;
+    padding:30px clamp(20px,4vw,38px);
+    background:rgba(255,250,242,.94);
+    border:1px solid var(--line);
+    border-radius:24px;
     box-shadow:0 10px 30px rgba(91,64,42,.045);
   }
-  .section-head{display:flex;align-items:center;gap:11px;margin-bottom:20px}
-  .section-head .symbol{font-size:22px}
-  h2{font-size:21px;letter-spacing:-.04em;margin:0}
+
+  /* 모든 목차 제목 공통 스타일 */
+  .section-head{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    margin-bottom:20px;
+  }
+
+  .section-head .symbol{
+    display:inline-block;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:18px;
+    font-weight:400;
+    line-height:1;
+    color:var(--accent);
+    flex-shrink:0;
+  }
+
+  .section-head h2{
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:21px;
+    font-weight:700;
+    line-height:1.4;
+    letter-spacing:-.04em;
+    color:var(--ink);
+    margin:0;
+  }
+
   .sub{font-size:12px;color:#a18a78;margin-left:auto;letter-spacing:.08em}
+
   .info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+
   .info{
-    background:#fbf5eb;border:1px solid #f0e5d7;border-radius:15px;padding:13px 16px;
+    background:#fbf5eb;
+    border:1px solid #f0e5d7;
+    border-radius:15px;
+    padding:13px 16px;
     min-width:0;
   }
+
   .info .label{font-size:11px;color:#a08067;font-weight:800;letter-spacing:.08em}
   .info .value{font-size:15px;font-weight:650;margin-top:3px;overflow-wrap:anywhere}
   .wide{grid-column:1/-1}
+
   .schedule{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .schedule-card{padding:18px;border-radius:17px;background:#f8efe3;border:1px solid #eee0cf}
+
+  .schedule-card{
+    padding:18px;
+    border-radius:17px;
+    background:#f8efe3;
+    border:1px solid #eee0cf;
+  }
+
   .schedule-card b{display:block;color:var(--accent);font-size:13px;margin-bottom:7px}
   .schedule-card p{margin:0;font-size:14px}
   .note{font-size:12px;color:#9b8471;margin-top:12px}
+
   .likes{display:flex;flex-wrap:wrap;gap:9px}
   .pill{padding:8px 13px;background:#f3e8db;border-radius:12px;font-size:14px}
   .pill.no{background:#f1ece5;color:#756b62}
+
   .game-list{display:grid;gap:12px}
+
   .game{
-    padding:17px 18px;border-radius:16px;background:#fbf5eb;border:1px solid #f0e5d7;
+    padding:17px 18px;
+    border-radius:16px;
+    background:#fbf5eb;
+    border:1px solid #f0e5d7;
   }
+
   .game h3{font-size:15px;margin:0 0 5px;color:#8d5739}
   .game p{font-size:14px;margin:0;color:#665448}
   .game strong{color:#49382f}
+
   .rule-list{list-style:none;padding:0;margin:0;display:grid;gap:9px}
-  .rule-list li{position:relative;padding-left:23px;font-size:14px}
-  .rule-list li:before{content:"▸";position:absolute;left:2px;color:var(--accent);font-weight:900}
+
+  .rule-list li{
+    position:relative;
+    padding-left:23px;
+    font-size:14px;
+  }
+
+  .rule-list li:before{
+    content:"▸";
+    position:absolute;
+    left:2px;
+    color:var(--accent);
+    font-weight:900;
+  }
+
   .goal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .goal{padding:18px 10px;text-align:center;background:#f7eddf;border-radius:16px;border:1px solid #eddfcd}
+
+  .goal{
+    padding:18px 10px;
+    text-align:center;
+    background:#f7eddf;
+    border-radius:16px;
+    border:1px solid #eddfcd;
+  }
+
   .goal .number{font-size:25px;font-weight:900;color:var(--accent);letter-spacing:-.05em}
   .goal .caption{font-size:12px;color:#846e5d;margin-top:3px}
+
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   .gallery .photo{min-height:155px;border-radius:17px}
   .footer{text-align:center;color:#a18a78;font-size:12px;padding:28px 10px 0}
+
   @media(max-width:680px){
     .page{width:min(100% - 20px,980px);margin:16px auto 35px}
     .hero-grid{grid-template-columns:1fr}
@@ -108,67 +228,6 @@
     .gallery .photo{min-height:190px}
     .sub{display:none}
   }
-
-  
-  .photo img {
-  width: 100%;
-  height: 270px;
-  object-fit: cover;
-  border-radius: 18px;
-  display: block;
-}
-
-  /* 대표 GIF 주변 틀 완전히 제거 */
-.hero-grid .photo {
-  min-height: 0 !important;
-  border: none !important;
-  background: transparent !important;
-  padding: 0 !important;
-  overflow: visible !important;
-}
-
-/* 대표 GIF 잘림 방지 */
-.hero-grid .photo img {
-  width: 100%;
-  height: auto;
-  max-height: none;
-  object-fit: contain;
-  border-radius: 18px;
-  display: block;
-}
-  
-/* 모든 섹션 제목 스타일 통일 */
-.section-head {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-bottom: 20px;
-}
-
-/* 기존 이모티콘 숨기기 */
-.section-head .symbol {
-  display: none;
-}
-
-/* 섹션 제목 통일 */
-.section-head h2 {
-  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  color: var(--ink);
-  margin: 0;
-}
-
-/* 제목 앞에 ✦ 적용 */
-.section-head h2::before {
-  content: "✦";
-  color: var(--accent);
-  font-size: 17px;
-  margin-right: 10px;
-  font-weight: 400;
-}
-
 </style>
 </head>
 <body>
@@ -180,14 +239,16 @@
         <h1>코요 <span style="font-size:.48em">🍁</span></h1>
         <p class="tagline">가을 한 조각처럼 찾아오는 코요의 작은 프로필</p>
         <div class="chips">
-          <span class="chip">10월 10일</span><span class="chip">ISTP</span><span class="chip">소통 중심 방송</span>
+          <span class="chip">10월 10일</span>
+          <span class="chip">ISTP</span>
+          <span class="chip">소통 중심 방송</span>
         </div>
       </div>
-          <div class="photo">
-      <img src="./koyo.gif" alt="코요 프로필 GIF">
+      <div class="photo">
+        <img src="./koyo.gif" alt="코요 프로필 GIF">
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
   <section class="section">
     <div class="section-head"><span class="symbol">✦</span><h2>PROFILE</h2><span class="sub">ABOUT KOYO</span></div>
@@ -196,14 +257,14 @@
       <div class="info"><div class="label">BIRTHDAY</div><div class="value">10월 10일</div></div>
       <div class="info"><div class="label">OSHI MARK</div><div class="value">🍁</div></div>
       <div class="info"><div class="label">MBTI</div><div class="value">ISTP</div></div>
-      <div class="info"><div class="label">팬덤명</div><div class="value">코리 (<s>코요따까리</s>) </div></div>
+      <div class="info"><div class="label">팬덤명</div><div class="value">코리 (<s>코요따까리</s>)</div></div>
       <div class="info"><div class="label">팬닉</div><div class="value">닉네임.S</div></div>
       <div class="info wide"><div class="label">주 콘텐츠</div><div class="value">소통</div></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="symbol">☀</span><h2>방송 시간</h2><span class="sub">STREAMING TIME</span></div>
+    <div class="section-head"><span class="symbol">✦</span><h2>방송 시간</h2><span class="sub">STREAMING TIME</span></div>
     <div class="schedule">
       <div class="schedule-card"><b>평일 · 오전뱅</b><p>아침 10시 ~ 11시 뱅온!</p></div>
       <div class="schedule-card"><b>주말 · 휴방</b><p>휴방 + 집에 누가 있으면 휴방입니데이.. ( •̥ ˍ •̥ )</p></div>
@@ -211,18 +272,23 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="symbol">♡</span><h2>좋아하는 것 & 싫어하는 것</h2></div>
+    <div class="section-head"><span class="symbol">✦</span><h2>좋아하는 것 & 싫어하는 것</h2></div>
     <div class="likes">
-      <span class="pill">🍡 두쫀쿠</span><span class="pill">🌶️ 마라탕</span><span class="pill">🐰 치이카와</span><span class="pill">🎀 금발 미소녀</span>
+      <span class="pill">🍡 두쫀쿠</span>
+      <span class="pill">🌶️ 마라탕</span>
+      <span class="pill">🐰 치이카와</span>
+      <span class="pill">🎀 금발 미소녀</span>
     </div>
     <div style="height:13px"></div>
     <div class="likes">
-      <span class="pill no">🐛 벌레</span><span class="pill no">😱 갑툭튀</span><span class="pill no">🦐 해산물</span>
+      <span class="pill no">🐛 벌레</span>
+      <span class="pill no">😱 갑툭튀</span>
+      <span class="pill no">🦐 해산물</span>
     </div>
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="symbol">🎮</span><h2>겜력</h2><span class="sub">GAME RECORD</span></div>
+    <div class="section-head"><span class="symbol">✦</span><h2>겜력</h2><span class="sub">GAME RECORD</span></div>
     <div class="game-list">
       <article class="game">
         <h3>마인크래프트 · 최애 게임</h3>
@@ -250,7 +316,7 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="symbol">📌</span><h2>채팅 규칙</h2><span class="sub">CHAT RULES</span></div>
+    <div class="section-head"><span class="symbol">✦</span><h2>채팅 규칙</h2><span class="sub">CHAT RULES</span></div>
     <ul class="rule-list">
       <li>조용히 나가기</li>
       <li>시청자 간 친목 및 언급 금지 (선물 받았을 때 감사 인사 제외)</li>
@@ -265,7 +331,7 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="symbol">🏆</span><h2>2027년 방송 목표</h2><span class="sub">2027 GOALS</span></div>
+    <div class="section-head"><span class="symbol">✦</span><h2>2027년 방송 목표</h2><span class="sub">2027 GOALS</span></div>
     <div class="goal-grid">
       <div class="goal"><div class="number">1,000명</div><div class="caption">애청자 달성</div></div>
       <div class="goal"><div class="number">30+</div><div class="caption">평균 시청자</div></div>
@@ -274,7 +340,7 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="symbol">📷</span><h2>PHOTO</h2><span class="sub">KOYO'S GALLERY</span></div>
+    <div class="section-head"><span class="symbol">✦</span><h2>PHOTO</h2><span class="sub">KOYO'S GALLERY</span></div>
     <div class="gallery">
       <div class="photo"><div><strong>사진 01</strong><small>나중에 이미지 추가</small></div></div>
       <div class="photo"><div><strong>사진 02</strong><small>나중에 이미지 추가</small></div></div>
