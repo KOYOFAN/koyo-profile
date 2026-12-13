@@ -117,6 +117,26 @@
   border-radius: 18px;
   display: block;
 }
+
+  /* 대표 GIF 주변 틀 완전히 제거 */
+.hero-grid .photo {
+  min-height: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+/* 대표 GIF 잘림 방지 */
+.hero-grid .photo img {
+  width: 100%;
+  height: auto;
+  max-height: 270px;
+  object-fit: contain;
+  border-radius: 18px;
+  display: block;
+}
+  
 </style>
 </head>
 <body>
